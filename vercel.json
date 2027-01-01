@@ -1,0 +1,39 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https: //downloads-global.3cx.com; style-src 'self' 'unsafe-inline' https: //cdnjs.cloudflare.com https://use.fontawesome.com https://fonts.googleapis. com; img-src 'self' data: https: //1000.3cx.cloud https://i.ytimg.com https://img.youtube.com https://s.ytimg.com; font-src 'self' https: //cdnjs.cloudflare.com https://fonts.gstatic.com https://use.fontawesome.com; connect-src 'self' https: //1000.3cx.cloud wss://1000.3cx.cloud;   frame-src 'self' https: //1000.3cx.cloud https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    }
+  ]
+}

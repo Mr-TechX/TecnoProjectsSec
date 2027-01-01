@@ -1,0 +1,133 @@
+.language-picker[hidden] {
+  display: none;
+}
+
+.language-picker {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--muted, #a6adb2);
+}
+
+.language-picker::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.7rem;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.language-picker select {
+  appearance: none;
+  field-sizing: content;
+  inline-size: auto;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0.4rem 1.55rem 0.4rem 0.7rem;
+  border: 1px solid var(--line, #292d31);
+  border-radius: 0.55rem;
+  background: var(--surface, #0e1012);
+  color: var(--text, #f7f8f8);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.language-picker select,
+.language-picker option {
+  font-family: "TPS Selector Emoji", Manrope, Inter, system-ui, "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important;
+}
+
+.controls .language-picker {
+  color: #a6adb2;
+}
+
+.language-picker select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+html:lang(de) :is(h1, h2, h3, h4, p, summary, article li) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.site-header #site-navigation {
+  align-items: center;
+  gap: clamp(0.65rem, 2.3vw, 1.875rem);
+}
+
+.case-card small {
+  text-transform: uppercase;
+}
+
+#academy-navigation .language-picker select,
+.navbar .language-picker select,
+.controls .language-picker select {
+  font-size: 14px;
+}
+
+.navbar #my-nav .navbar-nav {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#academy-navigation .language-picker,
+.navbar .language-picker {
+  margin-inline-start: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .navbar #my-nav .navbar-nav {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 880px) {
+  .site-header .menu-button {
+    display: block;
+  }
+
+  .site-header #site-navigation {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.75rem 1rem;
+    max-block-size: calc(100dvh - 72px);
+    overflow-y: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .site-header #site-navigation.open {
+    display: flex;
+  }
+
+  .site-header #site-navigation a {
+    padding: 0.65rem 0;
+  }
+
+  .site-header #site-navigation .language-picker {
+    align-self: flex-start;
+  }
+}
+@font-face {
+  font-family: "TPS Selector Emoji";
+  src: url("fonts/noto-selector-emoji.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1F1E8-1F1EB, U+1F1F2-1F1F3, U+1F1F7-1F1F8, U+1F1FA, U+1F1FD, U+1F30E;
+}
+

@@ -1,0 +1,438 @@
+<!--tecnoprojects-security.vercel.app-->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TecnoProjects Security Oficial" />
+
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark" />
+    <title>TecnoProjects Sec</title>
+    <meta
+      name="keywords"
+      content="Tec, Tech, TecnoProjects, projects, proyectos, portafolio, digital, technology, tecnologia, dev, developer, programmer, software, development, programador, programadores, programas, desarrollo, web, mobile, movil, desktop, escritorio, windows, linux, mac, ios, android, news, noticias, soc, SOC, seguridad, security, pentesting, redteam, blueteam, cloud, aws, analyst, auditoria, malware"
+    />
+    <meta name="author" content="TecnoProjects Security" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/ico" href="img/ico.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/lang.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="tps inicio">TP Security</a>
+      <button class="menu-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation" data-language-managed>
+        ☰
+      </button>
+      <nav id="site-navigation" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="Blog/index.html" target="_blank" rel="noopener noreferrer">Blog</a>
+        <a href="Academy/index.html" target="_blank" rel="noopener noreferrer">Academia</a>
+        <a href="#contacto">Contacto</a>
+        <label class="language-picker" data-language-picker hidden>
+          <select aria-label="Idioma del sitio"></select>
+        </label>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="grid-bg"></div>
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="container hero-content">
+          <p class="eyebrow">SEGURIDAD · TECNOLOGIA · INNOVACION</p>
+          <h1>La seguridad de tu informacion, es nuestra prioridad</h1>
+          <p class="lead">
+            Consultoría integral en ciberseguridad que combina servicios
+            técnicos avanzados y capacitación para desarrollar una estrategia de
+            seguridad robusta y sostenible, Desarrollo de sistemas (Web & Software), Mantenimiento de sistemas y asesorias.
+          </p>
+          <div class="actions">
+            <a class="button button-solid" href="#contacto"
+              >Solicitar consulta <b>→</b></a
+            ><a class="button" href="#servicios">Ver servicios <b>↓</b></a>
+          </div>
+          <div class="stats">
+            <div>
+              <strong data-count="240000">0</strong
+              ><strong>M</strong><span>Ciberataques diarios a nivel mundial</span>
+            </div>
+            <div>
+              <strong data-count="37">0</strong
+              ><span>Clientes satisfechos</span>
+            </div>
+            <div><strong>24/7</strong><span>Soporte disponible</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="nosotros" class="section container about">
+        <div>
+          <p class="eyebrow">ACERCA DE TPS</p>
+          <h2>Soluciones reales para problemas reales.</h2>
+          <p class="muted">
+            En un mundo donde las amenazas digitales evolucionan cada hora, las
+            empresas no necesitan sólo un reporte de vulnerabilidades; necesitan
+            un aliado estratégico que entienda el lenguaje de los atacantes para
+            construir defensas reales al igual que innovar sus sitemas o desarrollar nuevos.
+          </p>
+          <h3>Nuestra experiencia abarca:</h3>
+          <ul class="checks">
+            <li>Evaluaciones técnicas de seguridad</li>
+            <li>Capacitación y concienciación</li>
+            <li>Consultoría estratégica</li>
+            <li>Implementación de controles de seguridad</li>
+            <li>Desarrollo web</li>
+            <li>Desarrollo de software</li>
+            <li>Automatizaciones</li>
+          </ul>
+        </div>
+        <aside class="tps-mark">
+          <!--<span>◈</span>--><img src="img/ico.png" style="width: 15rem;"><b>TPS</b><small>SOLUCION TECNOLOGICA</small>
+        </aside>
+      </section>
+
+      <section class="trust">
+        <p>Empresas que han confiado en TPS</p>
+        <div class="logos">
+          <span>AscendAI</span><span>Auronex Labs</span><span>U&D Supply</span
+          ><span>BL4CK CA$H</span><span>Simul VR</span><span>
+        </div>
+      </section>
+
+      <section id="servicios" class="section services-section">
+        <div class="container">
+          <p class="eyebrow">SERVICIOS</p>
+          <h2>Servicios técnicos de seguridad</h2>
+          <p class="section-intro">
+            Soluciones especializadas para identificar y mitigar
+            vulnerabilidades en tu infraestructura digital.
+          </p>
+          <div id="technical-services" class="service-grid"></div>
+        </div>
+      </section>
+      <section class="section governance">
+        <div class="container">
+          <p class="eyebrow">CONSULTORÍA</p>
+          <h2>Servicios de consultoría y GRC</h2>
+          <p class="section-intro">
+            Gobernanza, riesgo y cumplimiento para fortalecer tu postura de
+            seguridad.
+          </p>
+          <div id="grc-services" class="service-grid"></div>
+        </div>
+      </section>
+
+      <section class="section development-section">
+        <div class="container">
+          <p class="eyebrow">DESARROLLO</p>
+          <h2>Software construido para crecer</h2>
+          <p class="section-intro">
+            Diseñamos productos digitales rápidos, mantenibles y seguros, desde
+            la primera idea hasta su puesta en producción.
+          </p>
+          <div class="development-grid">
+            <article class="development-card">
+              <i class="fa-solid fa-globe"></i>
+              <h3>Desarrollo Web</h3>
+              <p>
+                Plataformas y sitios web modernos enfocados en rendimiento,
+                conversión y una experiencia clara en cualquier navegador.
+              </p>
+              <ul>
+                <li>Aplicaciones web a medida</li>
+                <li>Portales, e-commerce y dashboards</li>
+                <li>APIs e integraciones seguras</li>
+              </ul>
+              <small>WEB · CLOUD · API</small>
+            </article>
+            <article class="development-card development-card--featured">
+              <i class="fa-solid fa-display"></i>
+              <h3>Aplicaciones Desktop</h3>
+              <p>
+                Herramientas de escritorio para optimizar procesos internos,
+                centralizar operaciones y trabajar aun sin conexión.
+              </p>
+              <ul>
+                <li>Sistemas administrativos a medida</li>
+                <li>Integración con hardware y bases de datos</li>
+                <li>Actualizaciones y soporte continuo</li>
+              </ul>
+              <small>WINDOWS · MACOS · LINUX</small>
+            </article>
+            <article class="development-card">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <h3>Aplicaciones Móviles</h3>
+              <p>
+                Experiencias móviles nativas y multiplataforma que acercan tu
+                producto a clientes y equipos de trabajo.
+              </p>
+              <ul>
+                <li>Apps para iOS y Android</li>
+                <li>Diseño UX/UI orientado a usuarios</li>
+                <li>Notificaciones y servicios en tiempo real</li>
+              </ul>
+              <small>IOS · ANDROID · CROSS-PLATFORM</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section industries container">
+        <p class="eyebrow">INDUSTRIAS</p>
+        <h2>Sectores que protegemos</h2>
+        <p class="section-intro">
+          Experiencia comprobada en sectores críticos con requerimientos
+          específicos de seguridad y cumplimiento.
+        </p>
+        <div class="industry-grid">
+          <article>
+            <header><i>01</i><span>⌁</span></header>
+            <div>
+              <h3>Automotriz</h3>
+              <p>
+                Cumplimiento TISAX/VDA ISA para proveedores de la industria
+                automotriz.
+              </p>
+              <em>TISAX · VDA ISA</em>
+            </div>
+          </article>
+          <article>
+            <header><i>02</i><span>◈</span></header>
+            <div>
+              <h3>Financiero</h3>
+              <p>
+                Seguridad para banca, fintech y sistemas de pagos electrónicos.
+              </p>
+              <em>SOX · SPEI · SPID</em>
+            </div>
+          </article>
+          <article>
+            <header><i>03</i><span>⌘</span></header>
+            <div>
+              <h3>Tecnología & SaaS</h3>
+              <p>
+                Startups, desarrollo de software y plataformas cloud-native.
+              </p>
+              <em>API Security · Cloud</em>
+            </div>
+          </article>
+          <article>
+            <header><i>04</i><span>△</span></header>
+            <div>
+              <h3>Manufactura & OT</h3>
+              <p>
+                Seguridad en tecnología operacional e infraestructura
+                industrial.
+              </p>
+              <em>ICS/SCADA · OT Security</em>
+            </div>
+          </article>
+        </div>
+        <p class="industry-note">
+          ¿Tu industria no aparece listada? Contamos con experiencia en sectores
+          adicionales. <a href="#contacto">Consulta tu caso específico →</a>
+        </p>
+      </section>
+
+      <section id="paquetes" class="section package-section">
+        <div class="container">
+          <p class="eyebrow">PAQUETES</p>
+          <h2>Paquetes combinados</h2>
+          <p class="section-intro">
+            Soluciones integrales con precios especiales.
+          </p>
+          <div class="packages">
+            <article>
+              <h3>Paquete Integral Web</h3>
+              <p>Pentesting + SAST + Revisión de Configuración</p>
+              <ul>
+                <li>Evaluación integral de seguridad</li>
+                <li>Informes técnicos y ejecutivos</li>
+                <li>Plan de remediación priorizado</li>
+                <li>Seguimiento post-entrega</li>
+              </ul>
+              <a href="#contacto">Solicitar cotización</a>
+            </article>
+            <article>
+              <h3>Paquete de Reconocimiento Avanzado</h3>
+              <p>Pentesting + OSINT + DAST</p>
+              <ul>
+                <li>Evaluación integral de seguridad</li>
+                <li>Informes técnicos y ejecutivos</li>
+                <li>Plan de remediación priorizado</li>
+                <li>Seguimiento post-entrega</li>
+              </ul>
+              <a href="#contacto">Solicitar cotización</a>
+            </article>
+            <article class="featured">
+              <small>Más completo</small>
+              <h3>Full Stack Security Assessment</h3>
+              <p>Todos los servicios técnicos</p>
+              <ul>
+                <li>Evaluación integral de seguridad</li>
+                <li>Informes técnicos y ejecutivos</li>
+                <li>Plan de remediación priorizado</li>
+                <li>Seguimiento post-entrega</li>
+              </ul>
+              <a href="#contacto">Solicitar cotización</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="metodologia" class="section container">
+        <p class="eyebrow">PROCESO</p>
+        <h2>Metodología de trabajo</h2>
+        <p class="section-intro">
+          Un enfoque estructurado y probado para garantizar resultados de alta
+          calidad.
+        </p>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3>Fase 1: Análisis y Planificación</h3>
+            <ul>
+              <li>Reunión inicial de alcance</li>
+              <li>Definición de objetivos</li>
+              <li>Cronograma de trabajo</li>
+            </ul>
+          </article>
+          <article>
+            <b>02</b>
+            <h3>Fase 2: Ejecución</h3>
+            <ul>
+              <li>Implementación de evaluaciones técnicas</li>
+              <li>Recopilación y análisis de datos</li>
+              <li>Documentación de hallazgos</li>
+            </ul>
+          </article>
+          <article>
+            <b>03</b>
+            <h3>Fase 3: Entrega y Seguimiento</h3>
+            <ul>
+              <li>Informes técnicos y ejecutivos</li>
+              <li>Sesión de presentación de resultados</li>
+              <li>Plan de remediación priorizado</li>
+              <li>Seguimiento post-entrega (30 días)</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="casos" class="section case-section">
+        <div class="container">
+          <p class="eyebrow">CASOS DE ÉXITO</p>
+          <h2>Resultados comprobados</h2>
+          <p class="section-intro">
+            Soluciones empresariales que protegen activos críticos y aseguran la
+            continuidad operacional.
+          </p>
+          <div id="cases" class="case-grid"></div>
+        </div>
+      </section>
+
+      <section id="contacto" class="section contact">
+        <div class="container">
+          <p class="eyebrow">CONTACTO</p>
+          <h2>Solicita una consulta gratuita</h2>
+          <div class="contact-layout">
+            <form id="contact-form" method="post" autocomplete="on">
+              <div class="honeypot" aria-hidden="true">
+                <label
+                  >Website<input
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
+              <label
+                >Nombre completo<input
+                  required
+                  name="name"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100" /></label
+              ><label
+                >Correo electrónico<input
+                  required
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength="254" /></label
+              ><label
+                >Empresa<input
+                  name="company"
+                  autocomplete="organization"
+                  maxlength="120" /></label
+              ><label
+                >Servicio de interés<select required name="service">
+                  <option value="">Selecciona un servicio</option>
+                  <option>Asesorias de seguridad informatica</option>
+                  <option>Auditoria personalizada</option>
+                  <option>Pentesting Web</option>
+                  <option>Consultoría y GRC</option>
+                  <option>Cloud Security</option>
+                  <option>Desarrollo web</option>
+                  <option>Desarrollo de software</option>
+                  <option>Automatizaciones</option>
+                </select></label
+              ><label
+                >Mensaje<textarea
+                  name="message"
+                  rows="5"
+                  minlength="10"
+                  maxlength="2000"
+                ></textarea></label
+              ><button class="button button-solid" type="submit">
+                Enviar solicitud →
+              </button>
+              <p class="form-message" aria-live="polite"></p>
+            </form>
+            <aside>
+              <h3>Información de contacto</h3>
+              <p>Para consultas y solicitudes, utiliza el formulario.</p>
+              <a
+                href="https://www.linkedin.com/company/tecnoprojects-security/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fa-brands fa-linkedin"></i> · TecnoProjects Sec ↗</a
+              ><br>
+              <a
+                href="https://www.instagram.com/tecnoprojects.sec/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fa-brands fa-instagram"></i> · TecnoProjects.sec ↗</a
+              ><br>
+              <a
+                href="https://www.facebook.com/TecnoProjectsSecOfficial/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fa-brands fa-facebook"></i> · TecnoProjects Security ↗</a
+              ><br>
+              <a
+                href="https://wa.me/524171028032?text=Hola%vengo%del%website%de%TPS%y%necesito%cotizaci%C3%B3n%2Fasesor%C3%ADa"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fa-brands fa-whatsapp"></i> · TP Security ↗</a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+       <p>&copy; <span id="copyright-year"></span> TecnoProjects Security. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/lang.js"></script>
+    <script src="js/lang-home.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
