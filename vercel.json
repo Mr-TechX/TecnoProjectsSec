@@ -1,129 +1,109 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://downloads-global.3cx.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://use.fontawesome.com https://fonts.googleapis.com; img-src 'self' data: https://1000.3cx.cloud https://i.ytimg.com https://img.youtube.com https://s.ytimg.com https://tile.openstreetmap.org; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com https://use.fontawesome.com; connect-src 'self' https://api.emailjs.com https://1000.3cx.cloud wss://1000.3cx.cloud; frame-src 'self' https://1000.3cx.cloud https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
-        {
-          "key": "Strict-Transport-Security",
-          "value": "max-age=31536000"
-        },
-        {
-          "key": "X-Powered-By",
-          "value": "TecnoProjects Security"
-        },
-        {
-          "key": "X-Developer",
-          "value": "Ing. Ulises L Camacho"
-        },
-        {
-          "key": "X-Organization",
-          "value": "TecnoProjects Security"
-        }
-      ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/index.html",
+      "src": "^/index\\.html$",
+      "headers": {
+        "Location": "https://www.tecnoprojects-sec.com/index.html"
+      },
+      "status": 307,
       "has": [
         {
           "type": "host",
           "value": "(?:academy|blog)\\.tecnoprojects-sec\\.com"
         }
-      ],
-      "destination": "https://www.tecnoprojects-sec.com/index.html",
-      "permanent": false
+      ]
     },
     {
-      "source": "/:entry(Academy(?:/index\\.html|/)?)",
+      "src": "^(?:/(Academy(?:/index\\.html|/)?))$",
+      "headers": {
+        "Location": "https://academy.tecnoprojects-sec.com/"
+      },
+      "status": 307,
       "has": [
         {
           "type": "host",
           "value": "(?:(?:www|academy|blog)\\.)?tecnoprojects-sec\\.com"
         }
-      ],
-      "destination": "https://academy.tecnoprojects-sec.com/",
-      "permanent": false
+      ]
     },
     {
-      "source": "/Academy/:path(.+\\.html)",
+      "src": "^/Academy(?:/(.+\\.html))$",
+      "headers": {
+        "Location": "https://academy.tecnoprojects-sec.com/Academy/$1"
+      },
+      "status": 307,
       "has": [
         {
           "type": "host",
           "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
         }
-      ],
-      "destination": "https://academy.tecnoprojects-sec.com/Academy/:path",
-      "permanent": false
+      ]
     },
     {
-      "source": "/:entry(Blog(?:/index\\.html|/)?)",
+      "src": "^(?:/(Blog(?:/index\\.html|/)?))$",
+      "headers": {
+        "Location": "https://blog.tecnoprojects-sec.com/"
+      },
+      "status": 307,
       "has": [
         {
           "type": "host",
           "value": "(?:(?:www|academy|blog)\\.)?tecnoprojects-sec\\.com"
         }
-      ],
-      "destination": "https://blog.tecnoprojects-sec.com/",
-      "permanent": false
+      ]
     },
     {
-      "source": "/Blog/:path(.+\\.html)",
+      "src": "^/Blog(?:/(.+\\.html))$",
+      "headers": {
+        "Location": "https://blog.tecnoprojects-sec.com/Blog/$1"
+      },
+      "status": 307,
       "has": [
         {
           "type": "host",
           "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
         }
-      ],
-      "destination": "https://blog.tecnoprojects-sec.com/Blog/:path",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
+      ]
+    },
     {
-      "source": "/",
+      "src": "^(?:/(.*))$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://downloads-global.3cx.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://use.fontawesome.com https://fonts.googleapis.com; img-src 'self' data: https://1000.3cx.cloud https://i.ytimg.com https://img.youtube.com https://s.ytimg.com https://tile.openstreetmap.org; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com https://use.fontawesome.com; connect-src 'self' https://api.emailjs.com https://1000.3cx.cloud wss://1000.3cx.cloud; frame-src 'self' https://1000.3cx.cloud https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "Permissions-Policy": "accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Powered-By": "TecnoProjects Security",
+        "X-Developer": "Ing. Ulises L Camacho",
+        "X-Organization": "TecnoProjects Security"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
       "has": [
         {
           "type": "host",
           "value": "academy\\.tecnoprojects-sec\\.com"
         }
       ],
-      "destination": "/Academy/index.html"
+      "dest": "/Academy/index.html"
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "host",
           "value": "blog\\.tecnoprojects-sec\\.com"
         }
       ],
-      "destination": "/Blog/index.html"
+      "dest": "/Blog/index.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
