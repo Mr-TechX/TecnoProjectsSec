@@ -27,6 +27,8 @@ Use a Vercel Preview from the Phase 2 branch to inspect the candidate HTTP heade
 
 The Academy and Blog subdomains resolve to Vercel. Root requests are rewritten internally to each section's index, keeping the subdomain root visible in the browser. Legacy home URLs on the public domains redirect to the corresponding subdomain root. Each home document resolves its relative links and assets from its section directory. Interior pages and static assets keep their existing paths. Requests to Vercel Preview hosts are outside the host-specific rules.
 
+The ordered routing configuration evaluates the two host-specific root rewrites before the filesystem lookup. This gives each section homepage precedence over the site's shared root `index.html`. Security headers and legacy redirects are carried forward from the previous configuration.
+
 Before a production merge, confirm the EmailJS authorized-origin settings cover the Academy subdomain. Browser language preferences are stored per origin, so a first visit to a subdomain may use the browser's language until the visitor selects a preference there.
 
 Hostinger remains the registrar and Vercel remains the DNS and hosting provider. For TPS-003, identify the real mail senders and their DKIM alignment before proposing SPF and DMARC. For TPS-006, confirm the available DNSSEC options with the authoritative DNS provider before considering a separate change. Leave MX, TXT, DS, nameservers, and domain assignments untouched during web validation.
