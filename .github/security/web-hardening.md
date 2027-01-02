@@ -25,6 +25,10 @@ Use a Vercel Preview from the Phase 2 branch to inspect the candidate HTTP heade
 
 ## DNS and rollback
 
+The Academy and Blog subdomains already resolve to Vercel. Their root requests redirect temporarily to `/Academy/index.html` and `/Blog/index.html`. Keeping those directory prefixes preserves existing relative links and same-origin static assets. The primary domain redirects HTML pages for each section to its corresponding subdomain. Assets under the original paths and requests to Vercel Preview hosts are outside those redirect rules.
+
+Before a production merge, confirm the EmailJS authorized-origin settings cover the Academy subdomain. Browser language preferences are stored per origin, so a first visit to a subdomain may use the browser's language until the visitor selects a preference there.
+
 Hostinger remains the registrar and Vercel remains the DNS and hosting provider. For TPS-003, identify the real mail senders and their DKIM alignment before proposing SPF and DMARC. For TPS-006, confirm the available DNSSEC options with the authoritative DNS provider before considering a separate change. Leave MX, TXT, DS, nameservers, and domain assignments untouched during web validation.
 
 If the Preview shows a regression, suspend promotion and correct the specific change on the Phase 2 branch. After a separately approved production release, use the prior known-good Vercel deployment as the immediate rollback option and a reviewed revert to restore matching source and configuration.

@@ -46,5 +46,84 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Academy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Blog/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:academy|blog)\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://www.tecnoprojects-sec.com/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Academy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://academy.tecnoprojects-sec.com/Academy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Academy/:path(.+\\.html)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://academy.tecnoprojects-sec.com/Academy/:path",
+      "permanent": false
+    },
+    {
+      "source": "/Blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://blog.tecnoprojects-sec.com/Blog/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Blog/:path(.+\\.html)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://blog.tecnoprojects-sec.com/Blog/:path",
+      "permanent": false
+    }
   ]
 }
