@@ -49,28 +49,6 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "academy\\.tecnoprojects-sec\\.com"
-        }
-      ],
-      "destination": "/Academy/index.html",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "blog\\.tecnoprojects-sec\\.com"
-        }
-      ],
-      "destination": "/Blog/index.html",
-      "permanent": false
-    },
-    {
       "source": "/index.html",
       "has": [
         {
@@ -82,14 +60,14 @@
       "permanent": false
     },
     {
-      "source": "/Academy",
+      "source": "/:entry(Academy(?:/index\\.html|/)?)",
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
+          "value": "(?:(?:www|academy|blog)\\.)?tecnoprojects-sec\\.com"
         }
       ],
-      "destination": "https://academy.tecnoprojects-sec.com/Academy/index.html",
+      "destination": "https://academy.tecnoprojects-sec.com/",
       "permanent": false
     },
     {
@@ -104,14 +82,14 @@
       "permanent": false
     },
     {
-      "source": "/Blog",
+      "source": "/:entry(Blog(?:/index\\.html|/)?)",
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
+          "value": "(?:(?:www|academy|blog)\\.)?tecnoprojects-sec\\.com"
         }
       ],
-      "destination": "https://blog.tecnoprojects-sec.com/Blog/index.html",
+      "destination": "https://blog.tecnoprojects-sec.com/",
       "permanent": false
     },
     {
@@ -124,6 +102,28 @@
       ],
       "destination": "https://blog.tecnoprojects-sec.com/Blog/:path",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Academy/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Blog/index.html"
     }
   ]
 }

@@ -25,7 +25,7 @@ Use a Vercel Preview from the Phase 2 branch to inspect the candidate HTTP heade
 
 ## DNS and rollback
 
-The Academy and Blog subdomains already resolve to Vercel. Their root requests redirect temporarily to `/Academy/index.html` and `/Blog/index.html`. Keeping those directory prefixes preserves existing relative links and same-origin static assets. The primary domain redirects HTML pages for each section to its corresponding subdomain. Assets under the original paths and requests to Vercel Preview hosts are outside those redirect rules.
+The Academy and Blog subdomains resolve to Vercel. Root requests are rewritten internally to each section's index, keeping the subdomain root visible in the browser. Legacy home URLs on the public domains redirect to the corresponding subdomain root. Each home document resolves its relative links and assets from its section directory. Interior pages and static assets keep their existing paths. Requests to Vercel Preview hosts are outside the host-specific rules.
 
 Before a production merge, confirm the EmailJS authorized-origin settings cover the Academy subdomain. Browser language preferences are stored per origin, so a first visit to a subdomain may use the browser's language until the visitor selects a preference there.
 
