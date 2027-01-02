@@ -1,0 +1,70 @@
+name: Repository security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  secrets:
+    name: Gitleaks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository and history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan for secrets
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive="gitleaks_8.30.1_linux_x64.tar.gz"
+          expected_sha256="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+          curl --fail --silent --show-error --location --retry 3 \
+            --proto '=https' --proto-redir '=https' \
+            --output "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          printf '%s  %s\n' "$expected_sha256" "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" gitleaks
+          ./gitleaks git --redact=100 --no-banner --log-opts='--all' "$GITHUB_WORKSPACE"
+
+  dependencies:
+    name: Retire.js
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+
+      - name: Install locked scanner dependencies
+        run: npm ci --prefix .github/security --ignore-scripts --no-audit --no-fund
+
+      - name: Scan JavaScript
+        run: |
+          result=0
+          .github/security/node_modules/.bin/retire --path . --ignore .github --exitwith 13 || result=$?
+          if [ "$result" -eq 13 ]; then
+            echo "::warning::Retire.js reported vulnerable dependencies. Review the findings against the Phase 1 baseline."
+            exit 0
+          fi
+          exit "$result"
