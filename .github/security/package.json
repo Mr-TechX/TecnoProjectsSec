@@ -1,0 +1,7 @@
+{
+  "name": "tps-security-tooling",
+  "private": true,
+  "devDependencies": {
+    "retire": "6.1.3"
+  }
+}
