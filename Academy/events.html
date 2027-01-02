@@ -290,28 +290,11 @@
 						<header>
 							<h1>Contactanos</h1>
 						</header>
-						<section class="quick-contact">
-							<input type="email" name="email" placeholder="Correo electronico*">
-							<textarea placeholder="Deja tu mensaje*"></textarea>
-							<button>Enviar</button>
-
-							 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-    						<script>
-        						(function(){
-            						emailjs.init("45btfUbn-AW7s_4YC"); // <-- Pega tu User ID de EmailJS
-        						})();
-
-        						document.getElementById("form").addEventListener("submit", function(e) {
-            						e.preventDefault();
-
-            						emailjs.sendForm("service_bvkx7np", "template_rtvytwi", this).then(() => {
-                    					alert(TPSLanguage.translate("Mensaje enviado correctamente."));
-                					}, (error) => {
-                    					alert(TPSLanguage.translate("Error al enviar:") + " " + JSON.stringify(error));
-                					});
-        						});
-    						</script>
-						</section>
+						<form class="quick-contact" method="post" data-academy-contact="quick">
+							<input type="email" name="email" required placeholder="Correo electronico*">
+							<textarea name="message" required placeholder="Deja tu mensaje*"></textarea>
+							<button type="submit" disabled>Enviar</button>
+</form>
 					</div>
 
 				</div>
@@ -337,14 +320,16 @@
 			</div>
 		</footer>
 	</div>
-	<script type="text/javascript" src="js/jquery-3.3.1.min.js"></script>
+	<script src="../js/jquery-3.8.0.min.js"></script>
 	<script type="text/javascript" src="js/lightbox.js"></script>
 	<script type="text/javascript" src="js/all.js"></script>
 	<script type="text/javascript" src="js/owl.carousel.js"></script>
 	<script type="text/javascript" src="js/jquery.flexslider.js"></script>
 	<script type="text/javascript" src="js/jquery.rateyo.js"></script>
 	<script type="text/javascript" src="js/jquery.mmenu.all.js"></script>
-	<script type="text/javascript" src="js/custom.js"></script>
+<script type="text/javascript" src="js/custom.js"></script>
+	<script src="js/emailjs-5.0.3.min.js"></script>
+	<script src="js/contact.js"></script>
 </body>
 </html>
 

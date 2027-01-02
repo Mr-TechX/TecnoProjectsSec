@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https: //downloads-global.3cx.com; style-src 'self' 'unsafe-inline' https: //cdnjs.cloudflare.com https://use.fontawesome.com https://fonts.googleapis. com; img-src 'self' data: https: //1000.3cx.cloud https://i.ytimg.com https://img.youtube.com https://s.ytimg.com; font-src 'self' https: //cdnjs.cloudflare.com https://fonts.gstatic.com https://use.fontawesome.com; connect-src 'self' https: //1000.3cx.cloud wss://1000.3cx.cloud;   frame-src 'self' https: //1000.3cx.cloud https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://downloads-global.3cx.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://use.fontawesome.com https://fonts.googleapis.com; img-src 'self' data: https://1000.3cx.cloud https://i.ytimg.com https://img.youtube.com https://s.ytimg.com https://tile.openstreetmap.org; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com https://use.fontawesome.com; connect-src 'self' https://api.emailjs.com https://1000.3cx.cloud wss://1000.3cx.cloud; frame-src 'self' https://1000.3cx.cloud https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Permissions-Policy",
@@ -45,6 +45,85 @@
           "value": "TecnoProjects Security"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "academy\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Academy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "/Blog/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:academy|blog)\\.tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://www.tecnoprojects-sec.com/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Academy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://academy.tecnoprojects-sec.com/Academy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Academy/:path(.+\\.html)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|blog\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://academy.tecnoprojects-sec.com/Academy/:path",
+      "permanent": false
+    },
+    {
+      "source": "/Blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://blog.tecnoprojects-sec.com/Blog/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/Blog/:path(.+\\.html)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.|academy\\.)?tecnoprojects-sec\\.com"
+        }
+      ],
+      "destination": "https://blog.tecnoprojects-sec.com/Blog/:path",
+      "permanent": false
     }
   ]
 }

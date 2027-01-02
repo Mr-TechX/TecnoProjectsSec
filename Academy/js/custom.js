@@ -202,16 +202,16 @@ $('.three').owlCarousel({
 });
 
 // For Isotopes Course Listing && Gallery 2
-var $grid = $('#cGrid').isotope({
-  itemSelector: '.grid-item',
-  layoutMode: 'fitRows'
-});
-// filter items on button click
-$('#filters').on( 'click', 'button', function() {
-  var filterValue = $(this).attr('data-filter');
-  // use filterFn if matches value
-  $grid.isotope({ filter: filterValue });
-});
+var $grid = $('#cGrid');
+if ($grid.length) {
+  $grid.isotope({
+    itemSelector: '.grid-item',
+    layoutMode: 'fitRows'
+  });
+  $('#filters').on('click', 'button', function () {
+    $grid.isotope({ filter: $(this).attr('data-filter') });
+  });
+}
 
 
 
