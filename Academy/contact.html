@@ -116,51 +116,17 @@
 				<div class="people-info-wrap">
 					<h2>Dejanos tu informacion</h2>
 					<p>Somos una academia 100% transparente con nuestros alumnos, hacemos eventos sobre tecnologia, mantenemos precios accesibles ya que nuestra finalidad es otorgar conocimientos tecnologicos tanto a los jovenes como al publico en general para que tengan mejores oportunidades laborales, si estas interesado en conocernos mejor, puedes dejarnos tus datos y tu caso y nosotros nos pondremos en contacto contigo.</p>
-					<form id="contactForm">
+					<form id="contactForm" method="post" data-academy-contact="dedicated">
 						<span>
-						<input type="text" placeholder="Nombre Completo*" class="input- input-name" required>
-						<input type="email" placeholder="Email*" class="input- input-email" required>
+						<input type="text" placeholder="Nombre Completo*" class="input- input-name" name="from_name" required>
+						<input type="email" placeholder="Email*" class="input- input-email" name="from_email" required>
 						</span>
-						<input type="text" placeholder="Asunto*" class="input- input-subject" required>
-						<textarea placeholder="Mensaje*" class="input- input-message" required>
+						<input type="text" placeholder="Asunto*" class="input- input-subject" name="subject" required>
+						<textarea placeholder="Mensaje*" class="input- input-message" name="message" required>
 							
 						</textarea>
-						<input type="submit" value="Enviar">
+						<input type="submit" value="Enviar" disabled>
 					</form>
-					<script>
-  						(function(){
-      						emailjs.init("45btfUbn-AW7s_4YC");
-  						})();
-
-  						document.getElementById("contactForm").addEventListener("submit", function(e) {
-    						e.preventDefault();
-
-    						// Validaciones
-    						const name = document.querySelector(".input-name").value.trim();
-    						const email = document.querySelector(".input-email").value.trim();
-    						const subject = document.querySelector(".input-subject").value.trim();
-    						const message = document.querySelector(".input-message").value.trim();
-
-    						if (!name || !email || !subject || !message) {
-        						alert(TPSLanguage.translate("Por favor, completa todos los campos."));
-        						return;
-    						}
-
-    						// Enviar usando EmailJS
-    						emailjs.send("service_3xgeiwp", "template_icdnl3f", {
-        						from_name: name,
-        						from_email: email,
-        						subject: subject,
-        						message: message
-    						})
-    						.then(function(response) {
-       							alert(TPSLanguage.translate("Mensaje enviado correctamente."));
-       							document.getElementById("contactForm").reset();
-    						}, function(error) {
-       						alert(TPSLanguage.translate("Error al enviar:") + " " + JSON.stringify(error));
-    						});
-  						});
-					</script>
 				</div>
 
 				<div class="contact-info">
@@ -256,28 +222,11 @@
 						<header>
 							<h1>Contactanos</h1>
 						</header>
-						<section class="quick-contact">
-							<input type="email" name="email" placeholder="Correo electronico*">
-							<textarea placeholder="Deja tu mensaje*"></textarea>
-							<button>Enviar</button>
-
-							 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-    						<script>
-        						(function(){
-            						emailjs.init("45btfUbn-AW7s_4YC"); // <-- Pega tu User ID de EmailJS
-        						})();
-
-        						document.getElementById("form").addEventListener("submit", function(e) {
-            						e.preventDefault();
-
-            						emailjs.sendForm("service_bvkx7np", "template_rtvytwi", this).then(() => {
-                    					alert(TPSLanguage.translate("Mensaje enviado correctamente."));
-                					}, (error) => {
-                    					alert(TPSLanguage.translate("Error al enviar:") + " " + JSON.stringify(error));
-                					});
-        						});
-    						</script>
-						</section>
+						<form class="quick-contact" method="post" data-academy-contact="quick">
+							<input type="email" name="email" required placeholder="Correo electronico*">
+							<textarea name="message" required placeholder="Deja tu mensaje*"></textarea>
+							<button type="submit" disabled>Enviar</button>
+</form>
 					</div>
 
 				</div>
@@ -303,7 +252,7 @@
 			</div>
 		</footer>
 	</div>
-	<script type="text/javascript" src="js/jquery-3.3.1.min.js"></script>
+	<script src="../js/jquery-3.8.0.min.js"></script>
 	<script type="text/javascript" src="js/lightbox.js"></script>
 	<script type="text/javascript" src="js/all.js"></script>
 	<script type="text/javascript" src="js/isotope.pkgd.min.js"></script>
@@ -312,43 +261,10 @@
 	<script type="text/javascript" src="js/jquery.rateyo.js"></script>
 	<script type="text/javascript" src="js/jquery.mmenu.all.js"></script>
 	<script src="js/leaflet.js" crossorigin=""></script>
-    <script>
-        (function () {
-            var mapElement = document.getElementById('academy-contact-map');
-            if (!mapElement || !window.L) return;
-            var center = [20.03472, -100.71981];
-            var map = L.map(mapElement, { scrollWheelZoom: false, tap: true }).setView(center, 15);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <span data-map-contributors>contributors</span>'
-            }).addTo(map);
-            TPSLanguage.bind(function () {
-                const credit = mapElement.querySelector('[data-map-contributors]');
-                if (credit) credit.textContent = TPSLanguage.translate('contributors');
-            });
-            L.circleMarker(center, { radius: 8, color: '#0B0D12', weight: 3, fillColor: '#00E5FF', fillOpacity: 1 }).addTo(map).bindPopup(function () {
-                const content = document.createElement('span');
-                content.dataset.mapLocation = '';
-                content.textContent = TPSLanguage.translate('Acambaro, Guanajuato');
-                return content;
-            });
-            const localizePopup = function () {
-                const close = mapElement.querySelector('.leaflet-popup-close-button');
-                const location = mapElement.querySelector('[data-map-location]');
-                if (close) close.setAttribute('aria-label', TPSLanguage.translate('Close popup'));
-                if (location) location.textContent = TPSLanguage.translate('Acambaro, Guanajuato');
-            };
-            map.on('popupopen', localizePopup);
-            document.addEventListener('tps-language-change', localizePopup);
-            var refreshMapSize = function () { requestAnimationFrame(function () { map.invalidateSize({ pan: false }); }); };
-            window.addEventListener('load', refreshMapSize, { once: true });
-            window.addEventListener('resize', refreshMapSize, { passive: true });
-            if (window.ResizeObserver) new ResizeObserver(refreshMapSize).observe(mapElement);
-            refreshMapSize();
-        }());
-    </script>
-	<script type="text/javascript" src="js/custom.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="js/contact-map.js"></script>
+<script type="text/javascript" src="js/custom.js"></script>
+	<script src="js/emailjs-5.0.3.min.js"></script>
+	<script src="js/contact.js"></script>
 </body>
 
 </html>
