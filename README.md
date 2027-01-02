@@ -4,7 +4,7 @@
 
 Sitio web estático de **TecnoProjects Security**, una plataforma que reúne servicios de ciberseguridad, consultoría GRC, desarrollo de software, recursos educativos y un blog especializado.
 
-[![Sitio web](https://img.shields.io/badge/estado-activo-19c37d?style=for-the-badge)](https://tecnoprojects-security.vercel.app/)
+[![Sitio web](https://img.shields.io/badge/estado-activo-19c37d?style=for-the-badge)](https://tecnoprojects-sec.com/)
 [![Despliegue](https://img.shields.io/badge/despliegue-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com/)
 [![Tecnologías](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JavaScript-f7df1e?style=for-the-badge)](#tecnologías)
 
@@ -88,5 +88,5 @@ El proyecto integra componentes y plantillas de terceros. Consulta los avisos in
 
 <p align="center">
   Hecho por <a href="https://github.com/TecnoProjects">TecnoProjects Security</a><br />
-  <a href="https://tecnoprojects-security.vercel.app/">Visitar sitio web</a>
+  <a href="https://tecnoprojects-sec.com/">Visitar sitio web</a>
 </p>

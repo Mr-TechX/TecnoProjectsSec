@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
@@ -32,6 +31,18 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Powered-By",
+          "value": "TecnoProjects Security"
+        },
+        {
+          "key": "X-Developer",
+          "value": "Ing. Ulises L Camacho"
+        },
+        {
+          "key": "X-Organization",
+          "value": "TecnoProjects Security"
         }
       ]
     }
